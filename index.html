@@ -61,12 +61,12 @@ button.s{background:#e3eafc;color:var(--g)}button.d{background:#fde8e6;color:var
   <div id="iobbox" class="hint"></div>
   <h2 style="margin-top:16px">الوجبة</h2>
   <div class="tabs"><button id="tab-photo" type="button">بالصورة</button><button id="tab-list" type="button" class="on">من قايمة الأكل</button></div>
-  <div id="m-photo" class="hide">
+  <div id="m-photo" class="hide"><div class="warn w1" style="font-size:16px;font-weight:700">تحليل الصورة غير متاح حاليا، استخدم قائمة الأكل.</div><div style="display:none">
    <input id="photo" type="file" accept="image/*" capture="environment">
    <img id="pv" class="hide" alt="" style="width:100%;border-radius:10px;margin-top:8px">
    <div class="warn w2" style="margin:8px 0">تقدير الكارب من الصورة <b>تقريبي</b> وممكن يغلط بعشرات الجرامات. راجعه وعدّله قبل الجرعة.</div>
    <button class="s" id="ai" type="button">تحليل الصورة وتقدير الكارب</button>
-   <div id="aimsg" class="hint"></div>
+   <div id="aimsg" class="hint"></div></div>
   </div>
   <div id="m-list">
    <input id="fq" placeholder="ابحث عن صنف (فول، رز، موز...)" autocomplete="off">
