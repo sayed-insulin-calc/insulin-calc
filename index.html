@@ -52,7 +52,7 @@ button.s{background:#e3eafc;color:var(--g)}button.d{background:#fde8e6;color:var
 <header><h1>حاسبة الأنسولين للأطفال</h1><small>نسخة تجريبية · أداة مساعدة، مش بديل لتعليمات الدكتور</small></header>
 <main>
 <section id="p-calc">
- <div class="card"><h2>الطفل</h2><select id="sel"></select><div class="hint" id="kinfo"></div></div>
+ <div class="card"><h2>الطفل</h2><select id="sel" disabled><option>طفل تجريبي (عرض فقط)</option></select><div class="hint" id="kinfo"></div></div>
  <div class="card" id="calcbox">
   <h2>حساب جرعة الوجبة</h2>
   <label>السكر الحالي (mg/dL)</label><input id="bg" type="number" inputmode="decimal" placeholder="مثال 180">
@@ -69,12 +69,12 @@ button.s{background:#e3eafc;color:var(--g)}button.d{background:#fde8e6;color:var
    <div id="aimsg" class="hint"></div></div>
   </div>
   <div id="m-list">
-   <input id="fq" placeholder="ابحث عن صنف (فول، رز، موز...)" autocomplete="off">
+   <input id="fq" disabled placeholder="ابحث عن صنف (فول، رز، موز...)" autocomplete="off">
    <div id="fres" class="res-list"></div>
   </div>
   <div id="mrows"></div>
-  <div class="row"><button class="s" id="addlabel" type="button">منتج من الملصق</button><button class="s" id="addman" type="button">كارب يدوي</button></div>
-  <div class="tot"><span>إجمالي الكارب (جم)</span><input id="carb" type="number" inputmode="decimal" style="width:120px" placeholder="0"></div>
+  <div class="row"><button class="s" id="addlabel" type="button" disabled>منتج من الملصق</button><button class="s" id="addman" type="button" disabled>كارب يدوي</button></div>
+  <div class="tot"><span>إجمالي الكارب (جم)</span><input id="carb" disabled type="number" inputmode="decimal" style="width:120px" placeholder="0"></div>
   <button id="go" type="button">احسب الجرعة</button>
   <div id="out"></div>
  </div>
@@ -82,37 +82,37 @@ button.s{background:#e3eafc;color:var(--g)}button.d{background:#fde8e6;color:var
 </section>
 
 <section id="p-prof" class="hide">
- <div class="card"><h2>بيانات الطفل (تتحفظ مرة واحدة)</h2>
-  <label>الاسم</label><input id="f-name" placeholder="اسم الطفل">
+ <div class="card"><h2>بيانات الطفل (عرض فقط)</h2>
+  <label>الاسم</label><input disabled id="f-name" placeholder="اسم الطفل">
   <div class="row">
-   <div><label>الأنسولين طويل المفعول</label><input id="f-lt" list="dl-long" placeholder="Lantus"></div>
-   <div><label>الأنسولين السريع</label><input id="f-rt" list="dl-rapid" placeholder="NovoRapid"></div>
+   <div><label>الأنسولين طويل المفعول</label><input disabled id="f-lt" list="dl-long" placeholder="Lantus"></div>
+   <div><label>الأنسولين السريع</label><input disabled id="f-rt" list="dl-rapid" placeholder="NovoRapid"></div>
   </div>
   <datalist id="dl-long"><option value="Lantus"><option value="Tresiba"><option value="Levemir"><option value="Toujeo"><option value="Basaglar"></datalist>
   <datalist id="dl-rapid"><option value="NovoRapid"><option value="Humalog"><option value="Apidra"><option value="Fiasp"><option value="Lyumjev"></datalist>
   <div class="row">
-   <div><label>الوزن (كجم)</label><input id="f-w" type="number" inputmode="decimal" step="0.1"></div>
-   <div><label>إجمالي الأنسولين اليومي (وحدات)</label><input id="f-tdd" type="number" inputmode="decimal" step="0.5"></div>
+   <div><label>الوزن (كجم)</label><input disabled id="f-w" type="number" inputmode="decimal" step="0.1"></div>
+   <div><label>إجمالي الأنسولين اليومي (وحدات)</label><input disabled id="f-tdd" type="number" inputmode="decimal" step="0.5"></div>
   </div>
   <div class="row">
-   <div><label>معامل الكارب (جرام لكل وحدة)</label><input id="f-icr" type="number" inputmode="decimal" step="0.1"><div class="hint">لو فاضي، يتحسب بقاعدة 500</div></div>
-   <div><label>السكر المستهدف (mg/dL)</label><input id="f-tg" type="number" inputmode="decimal" value="120"></div>
+   <div><label>معامل الكارب (جرام لكل وحدة)</label><input disabled id="f-icr" type="number" inputmode="decimal" step="0.1"><div class="hint">لو فاضي، يتحسب بقاعدة 500</div></div>
+   <div><label>السكر المستهدف (mg/dL)</label><input disabled id="f-tg" type="number" inputmode="decimal" value="120"></div>
   </div>
   <div class="row">
-   <div><label>معامل التصحيح (mg/dL لكل وحدة)</label><input id="f-isf" type="number" inputmode="decimal" step="1"><div class="hint">لو فاضي، يتحسب بقاعدة 1700</div></div>
-   <div><label>مدة مفعول الأنسولين السريع</label><select id="f-dur"><option value="3">3 ساعات</option><option value="3.5">3.5 ساعة</option><option value="4" selected>4 ساعات</option></select></div>
+   <div><label>معامل التصحيح (mg/dL لكل وحدة)</label><input disabled id="f-isf" type="number" inputmode="decimal" step="1"><div class="hint">لو فاضي، يتحسب بقاعدة 1700</div></div>
+   <div><label>مدة مفعول الأنسولين السريع</label><select disabled id="f-dur"><option value="3">3 ساعات</option><option value="3.5">3.5 ساعة</option><option value="4" selected>4 ساعات</option></select></div>
   </div>
-  <div class="row"><div><label>تقريب الجرعة</label><select id="f-rd"><option value="0.5">0.5 وحدة</option><option value="1">1 وحدة</option><option value="0.1">0.1 وحدة</option></select></div></div>
+  <div class="row"><div><label>تقريب الجرعة</label><select disabled id="f-rd"><option value="0.5">0.5 وحدة</option><option value="1">1 وحدة</option><option value="0.1">0.1 وحدة</option></select></div></div>
   <div id="derived"></div>
-  <button id="save" type="button">حفظ</button>
-  <button id="del" class="d" type="button">حذف الطفل</button>
-  <button id="new" class="s" type="button">+ طفل جديد</button>
+  <button disabled id="save" type="button">حفظ</button>
+  <button disabled id="del" class="d" type="button">حذف الطفل</button>
+  <button disabled id="new" class="s" type="button">+ طفل جديد</button>
  </div>
- <div class="disc">البيانات محفوظة على الجهاز ده بس.</div>
+ <div class="disc">نسخة عرض فقط: الحقول دي للشكل، ومفيش أي بيانات بتتحفظ أو بتتحسب.</div>
 </section>
 
 <section id="p-hist" class="hide">
- <div class="card"><h2>آخر الحسابات</h2><div id="hist"></div><button id="clr" class="d" type="button">مسح السجل</button></div>
+ <div class="card"><h2>آخر الحسابات</h2><div class="hint">مفيش حسابات في النسخة دي.</div></div>
  <div class="card"><h2>مصادر بيانات الأكل</h2>
   <div class="hint">كل صنف عليه علامة: <span class="tag t-exact">مطابق</span> نفس الصنف في جدول USDA، <span class="tag t-approx">تقريبي</span> أقرب صنف موثق أو جدول إقليمي قديم، <span class="tag t-rec">تقدير وصفة</span> أكلات مصرية مركبة، الرقم متوسط من مصادر وصفات، ومعاه المدى ودرجة الثقة. الأرقام للكارب الكلي لكل 100 جم (شامل الألياف).</div>
   <div class="hint" style="margin-top:8px">USDA FoodData Central (SR Legacy 2018) · FAO Food Composition Table for Use in the Near East (1982) · NSW Health (2020) · DEXTRA · Glu-Scan · المنتجات المعبأة من ملصق المنتج.</div>
@@ -121,166 +121,13 @@ button.s{background:#e3eafc;color:var(--g)}button.d{background:#fde8e6;color:var
 </main>
 <nav class="nav"><button data-p="calc" class="on">الحساب</button><button data-p="prof">الطفل</button><button data-p="hist">السجل</button></nav>
 <script>
-const FOODS=[{"ar": "فول مسلوق (بدون زيت أو إضافات)", "c": 19.65, "s": "exact", "src": "USDA FoodData Central SR Legacy #173753: Broadbeans (fava beans), mature seeds, cooked, boiled, without salt", "u": [{"n": "كوب", "g": 170}], "note": ""}, {"ar": "عدس مسلوق", "c": 20.13, "s": "exact", "src": "USDA FoodData Central SR Legacy #172421: Lentils, mature seeds, cooked, boiled, without salt", "u": [{"n": "كوب", "g": 198}], "note": ""}, {"ar": "حمص مسلوق", "c": 27.42, "s": "exact", "src": "USDA FoodData Central SR Legacy #173757: Chickpeas (garbanzo beans, bengal gram), mature seeds, cooked, boiled, without salt", "u": [{"n": "كوب", "g": 164}], "note": ""}, {"ar": "أرز أبيض مطبوخ", "c": 28.17, "s": "exact", "src": "USDA FoodData Central SR Legacy #168878: Rice, white, long-grain, regular, enriched, cooked", "u": [{"n": "كوب", "g": 158}], "note": ""}, {"ar": "مكرونة مسلوقة", "c": 30.86, "s": "exact", "src": "USDA FoodData Central SR Legacy #169737: Pasta, cooked, enriched, without added salt", "u": [{"n": "كوب (اسباجتي)", "g": 124}], "note": ""}, {"ar": "بطاطس مسلوقة", "c": 20.01, "s": "exact", "src": "USDA FoodData Central SR Legacy #170440: Potatoes, boiled, cooked without skin, flesh, without salt", "u": [{"n": "حبة متوسطة", "g": 167}, {"n": "حبة صغيرة", "g": 125}], "note": ""}, {"ar": "بطاطس مقلية (فاست فود)", "c": 42.58, "s": "approx", "src": "USDA FoodData Central SR Legacy #170721: McDONALD'S, french fries", "u": [{"n": "حصة صغيرة", "g": 71}, {"n": "حصة متوسطة", "g": 117}, {"n": "حصة كبيرة", "g": 154}], "note": "أقرب منتج أمريكي (ماكدونالدز)"}, {"ar": "بطاطا مشوية", "c": 20.71, "s": "exact", "src": "USDA FoodData Central SR Legacy #168483: Sweet potato, cooked, baked in skin, flesh, without salt", "u": [{"n": "كوب", "g": 200}], "note": ""}, {"ar": "كسكسي مطبوخ", "c": 23.22, "s": "exact", "src": "USDA FoodData Central SR Legacy #169700: Couscous, cooked", "u": [{"n": "كوب", "g": 157}], "note": ""}, {"ar": "برغل مطبوخ", "c": 18.58, "s": "exact", "src": "USDA FoodData Central SR Legacy #170287: Bulgur, cooked", "u": [{"n": "كوب", "g": 182}], "note": ""}, {"ar": "توست أبيض", "c": 49.42, "s": "exact", "src": "USDA FoodData Central SR Legacy #174924: Bread, white, commercially prepared (includes soft bread crumbs)", "u": [{"n": "شريحة", "g": 29}], "note": "خبز توست أمريكي"}, {"ar": "عيش بلدي أسمر", "c": 54.8, "s": "approx", "src": "FAO, Food Composition Table for Use in the Near East (1982), Table I, total carbohydrate: https://www.fao.org/4/X6879E/X6879E03.htm (baladi, brown, 4 samples)", "u": [], "note": "جدول إقليمي قديم، الرغيف الحالي بيختلف. زِن الرغيف"}, {"ar": "عيش بلدي أبيض", "c": 57.5, "s": "approx", "src": "FAO, Food Composition Table for Use in the Near East (1982), Table I, total carbohydrate: https://www.fao.org/4/X6879E/X6879E03.htm (baladi, white, 1 sample)", "u": [], "note": "جدول إقليمي قديم، عينة واحدة. زِن الرغيف"}, {"ar": "عيش شامي أبيض", "c": 55.7, "s": "approx", "src": "USDA FoodData Central SR Legacy #174915: Bread, pita, white, enriched", "u": [{"n": "رغيف كبير", "g": 60}, {"n": "رغيف صغير", "g": 28}], "note": "أقرب خبز بيتا أمريكي"}, {"ar": "طعمية", "c": 31.84, "s": "approx", "src": "USDA FoodData Central SR Legacy #172455: Falafel, home-prepared", "u": [{"n": "قرص", "g": 17}], "note": "وصفة بيتية أمريكية، مش مطابقة لطعمية مصر"}, {"ar": "حمص بطحينة جاهز", "c": 15.0, "s": "exact", "src": "USDA FoodData Central SR Legacy #174289: Hummus, commercial", "u": [{"n": "ملعقة كبيرة", "g": 15}], "note": "منتج تجاري أمريكي"}, {"ar": "ملوخية خضراء مسلوقة", "c": 7.29, "s": "approx", "src": "USDA FoodData Central SR Legacy #168420: Jute, potherb, cooked, boiled, drained, without salt", "u": [], "note": "الأوراق بس بدون مرق أو أرز"}, {"ar": "بامية مسلوقة", "c": 4.51, "s": "exact", "src": "USDA FoodData Central SR Legacy #169261: Okra, cooked, boiled, drained, without salt", "u": [], "note": ""}, {"ar": "باذنجان مسلوق", "c": 8.73, "s": "exact", "src": "USDA FoodData Central SR Legacy #169229: Eggplant, cooked, boiled, drained, without salt", "u": [], "note": ""}, {"ar": "طماطم", "c": 3.89, "s": "exact", "src": "USDA FoodData Central SR Legacy #170457: Tomatoes, red, ripe, raw, year round average", "u": [], "note": ""}, {"ar": "خيار", "c": 3.63, "s": "exact", "src": "USDA FoodData Central SR Legacy #168409: Cucumber, with peel, raw", "u": [], "note": ""}, {"ar": "جبنة فيتا", "c": 3.88, "s": "approx", "src": "USDA FoodData Central SR Legacy #173420: Cheese, feta", "u": [{"n": "قطعة", "g": 38}], "note": "مش بالضرورة زي الجبنة البيضاء المصرية"}, {"ar": "بيض مسلوق", "c": 1.12, "s": "exact", "src": "USDA FoodData Central SR Legacy #173424: Egg, whole, cooked, hard-boiled", "u": [{"n": "بيضة كبيرة", "g": 50}], "note": ""}, {"ar": "لبن كامل الدسم", "c": 4.8, "s": "exact", "src": "USDA FoodData Central SR Legacy #171265: Milk, whole, 3.25% milkfat, with added vitamin D", "u": [{"n": "كوب", "g": 244}], "note": ""}, {"ar": "زبادي سادة كامل الدسم", "c": 4.66, "s": "approx", "src": "USDA FoodData Central SR Legacy #171284: Yogurt, plain, whole milk", "u": [{"n": "علبة 170 جم", "g": 170}], "note": "حجم العلبة المصرية بيختلف، اتأكد من الوزن على العلبة"}, {"ar": "موز", "c": 22.84, "s": "exact", "src": "USDA FoodData Central SR Legacy #173944: Bananas, raw", "u": [{"n": "حبة متوسطة", "g": 118}, {"n": "حبة صغيرة", "g": 101}, {"n": "حبة كبيرة", "g": 136}], "note": ""}, {"ar": "تفاح", "c": 13.81, "s": "exact", "src": "USDA FoodData Central SR Legacy #171688: Apples, raw, with skin (Includes foods for USDA's Food Distribution Program)", "u": [{"n": "حبة متوسطة", "g": 182}], "note": ""}, {"ar": "برتقال", "c": 11.75, "s": "exact", "src": "USDA FoodData Central SR Legacy #169097: Oranges, raw, all commercial varieties", "u": [{"n": "حبة", "g": 131}], "note": ""}, {"ar": "عنب", "c": 18.1, "s": "exact", "src": "USDA FoodData Central SR Legacy #174683: Grapes, red or green (European type, such as Thompson seedless), raw", "u": [{"n": "كوب", "g": 151}], "note": ""}, {"ar": "بطيخ", "c": 7.55, "s": "exact", "src": "USDA FoodData Central SR Legacy #167765: Watermelon, raw", "u": [{"n": "شريحة كبيرة", "g": 286}, {"n": "كوب مكعبات", "g": 152}], "note": ""}, {"ar": "مانجو", "c": 14.98, "s": "exact", "src": "USDA FoodData Central SR Legacy #169910: Mangos, raw", "u": [{"n": "كوب قطع", "g": 165}], "note": ""}, {"ar": "تمر (دجلة نور)", "c": 75.03, "s": "exact", "src": "USDA FoodData Central SR Legacy #171726: Dates, deglet noor", "u": [{"n": "حبة", "g": 7.1}], "note": ""}, {"ar": "تين طازج", "c": 19.18, "s": "exact", "src": "USDA FoodData Central SR Legacy #173021: Figs, raw", "u": [], "note": ""}, {"ar": "رمان", "c": 18.7, "s": "exact", "src": "USDA FoodData Central SR Legacy #169134: Pomegranates, raw", "u": [], "note": ""}, {"ar": "جوافة", "c": 14.32, "s": "exact", "src": "USDA FoodData Central SR Legacy #173044: Guavas, common, raw", "u": [], "note": ""}, {"ar": "فراولة", "c": 7.68, "s": "exact", "src": "USDA FoodData Central SR Legacy #167762: Strawberries, raw", "u": [], "note": ""}, {"ar": "عصير برتقال طازج", "c": 10.4, "s": "exact", "src": "USDA FoodData Central SR Legacy #169098: Orange juice, raw (Includes foods for USDA's Food Distribution Program)", "u": [{"n": "كوب", "g": 248}], "note": ""}, {"ar": "كولا عادية", "c": 10.36, "s": "exact", "src": "USDA FoodData Central SR Legacy #174852: Beverages, carbonated, cola, regular", "u": [{"n": "علبة 12 أونصة", "g": 370}], "note": ""}, {"ar": "سكر", "c": 99.98, "s": "exact", "src": "USDA FoodData Central SR Legacy #169655: Sugars, granulated", "u": [{"n": "معلقة صغيرة", "g": 4.2}], "note": ""}, {"ar": "عسل نحل", "c": 82.4, "s": "exact", "src": "USDA FoodData Central SR Legacy #169640: Honey", "u": [{"n": "معلقة كبيرة", "g": 21}], "note": ""}, {"ar": "شيكولاتة بالحليب", "c": 59.4, "s": "exact", "src": "USDA FoodData Central SR Legacy #167587: Candies, milk chocolate", "u": [{"n": "لوح 44 جم", "g": 44}], "note": ""}, {"ar": "بسكويت ماري", "c": 70.54, "s": "exact", "src": "USDA FoodData Central SR Legacy #171867: Cookies, Marie biscuit", "u": [{"n": "قطعة", "g": 5.6}], "note": ""}, {"ar": "شيبسي (بطاطس شيبس عادي)", "c": 53.83, "s": "approx", "src": "USDA FoodData Central SR Legacy #169677: Snacks, potato chips, plain, salted", "u": [], "note": "منتج أمريكي، الأنواع المصرية بتختلف"}, {"ar": "كشري", "c": 24.5, "s": "recipe", "src": "NSW Health Multicultural Health, Traditional Middle Eastern Foods - Carbohydrate Content (2020): https://www.mhcs.health.nsw.gov.au/publications/traditional-middle-eastern-foods-carbohydrate-content (كوب 150 جم = 27 جم كارب) | DEXTRA Egyptian dish library (recipe-calculated): https://dextra.fitness/data/egyptian-dishes-nutrition.csv (18.7) | Glu-Scan (indicative recipe estimate): https://gluscan.com/en/nutrition/egyptian-koshari-nutrition/ (24.5) | flona.app (22.8)", "u": [{"n": "كوب 150 جم", "g": 150}, {"n": "طبق 350 جم", "g": 350}], "note": "الأرقام قريبة من بعض. طبق المحلات ممكن يكون أكبر، زِنه لو تقدر", "rng": "18 – 24.5", "conf": "متوسطة", "up": 1}, {"ar": "مكرونة بشاميل", "c": 17.0, "s": "recipe", "src": "DEXTRA Egyptian dish library (recipe-calculated): https://dextra.fitness/data/egyptian-dishes-nutrition.csv (13.3) | Glu-Scan (indicative recipe estimate): https://gluscan.com/en/nutrition/egyptian-makarona-bechamel-nutrition/ (17) | fithealthy.com portion sizes: https://fithealthy.com/en/foods/egyptian (حجم القطعة 250 جم)", "u": [{"n": "قطعة 250 جم", "g": 250}], "note": "تختلف حسب كمية البشاميل واللحمة", "rng": "13.3 – 17", "conf": "متوسطة", "up": 1}, {"ar": "محشي ورق عنب", "c": 17.5, "s": "recipe", "src": "NSW Health Multicultural Health, Traditional Middle Eastern Foods - Carbohydrate Content (2020): https://www.mhcs.health.nsw.gov.au/publications/traditional-middle-eastern-foods-carbohydrate-content (لفة صغيرة 40 جم = 7 جم كارب) | DEXTRA Egyptian dish library (recipe-calculated): https://dextra.fitness/data/egyptian-dishes-nutrition.csv (12.4)", "u": [{"n": "لفة صغيرة 40 جم", "g": 40}], "note": "", "rng": "12.4 – 17.5", "conf": "متوسطة", "up": 1}, {"ar": "محشي كوسة أو فلفل (أرز)", "c": 9.0, "s": "recipe", "src": "DEXTRA Egyptian dish library (recipe-calculated): https://dextra.fitness/data/egyptian-dishes-nutrition.csv (كوسة 7.6، فلفل 9)", "u": [], "note": "مصدر واحد", "rng": "7.6 – 9", "conf": "منخفضة", "up": 1}, {"ar": "ملوخية بالفراخ والأرز (طبق كامل)", "c": 15.0, "s": "recipe", "src": "DEXTRA Egyptian dish library (recipe-calculated): https://dextra.fitness/data/egyptian-dishes-nutrition.csv (10.9، طبق 537 جم) | Glu-Scan (indicative recipe estimate): https://gluscan.com/en/nutrition/molokhia-with-chicken-nutrition/ (15)", "u": [{"n": "طبق 537 جم", "g": 537}], "note": "الرقم للطبق كامل بالأرز والفراخ، مش للملوخية لوحدها", "rng": "10.9 – 15", "conf": "منخفضة", "up": 1}, {"ar": "أم علي", "c": 49.5, "s": "recipe", "src": "Glu-Scan (indicative recipe estimate): https://gluscan.com/en/nutrition/egyptian-om-ali-nutrition/ (49.5)", "u": [], "note": "مصدر واحد وتقدير وصفة بس. زِن الحصة", "rng": "مصدر واحد", "conf": "منخفضة جدًا"}, {"ar": "بسبوسة", "c": 49.0, "s": "recipe", "src": "NSW Health Multicultural Health, Traditional Middle Eastern Foods - Carbohydrate Content (2020): https://www.mhcs.health.nsw.gov.au/publications/traditional-middle-eastern-foods-carbohydrate-content (قطعة 30 جم = 14 جم كارب) | Glu-Scan (indicative recipe estimate): https://gluscan.com/en/nutrition/egyptian-basbousa-nutrition/ (49)", "u": [{"n": "قطعة 30 جم", "g": 30}], "note": "المصدران متقاربان", "rng": "47 – 49", "conf": "متوسطة", "up": 1}, {"ar": "كنافة", "c": 46.5, "s": "recipe", "src": "NSW Health Multicultural Health, Traditional Middle Eastern Foods - Carbohydrate Content (2020): https://www.mhcs.health.nsw.gov.au/publications/traditional-middle-eastern-foods-carbohydrate-content (كنافة بالجبنة، 120 جم = 40 جم كارب، يعني 33) | Glu-Scan (indicative recipe estimate): https://gluscan.com/en/nutrition/egyptian-konafa-nutrition/ (46.5)", "u": [{"n": "قطعة 120 جم", "g": 120}], "note": "المصدران مختلفين والشربات بيفرق", "rng": "33 – 46.5", "conf": "منخفضة", "up": 1}, {"ar": "فطير مشلتت", "c": 45.7, "s": "recipe", "src": "Glu-Scan (indicative recipe estimate): https://gluscan.com/en/nutrition/feteer-meshaltet-with-sugar-nutrition/ (19) | USDA SR Legacy #172738 Puff pastry baked (45.7) | fithealthy.com portion sizes: https://fithealthy.com/en/foods/egyptian (ربع فطيرة 150 جم)", "u": [{"n": "ربع فطيرة 150 جم", "g": 150}], "note": "المصادر بعيدة عن بعض، ثقة ضعيفة. زِن القطعة", "rng": "19 – 45.7", "conf": "منخفضة جدًا", "up": 1}, {"ar": "فول مدمس بالزيت والطحينة", "c": 26.5, "s": "recipe", "src": "USDA #173753 فول مسلوق (19.65) | NSW Health Multicultural Health, Traditional Middle Eastern Foods - Carbohydrate Content (2020): https://www.mhcs.health.nsw.gov.au/publications/traditional-middle-eastern-foods-carbohydrate-content (فول مدمس نص كوب 85 جم = 12 جم كارب، يعني 14) | Glu-Scan (indicative recipe estimate): https://gluscan.com/en/nutrition/egyptian-ful-medames-nutrition/ (26.5) | fithealthy.com portion sizes: https://fithealthy.com/en/foods/egyptian (طبق 250 جم)", "u": [{"n": "نص كوب 85 جم", "g": 85}, {"n": "طبق 250 جم", "g": 250}], "note": "الزيت والطحينة بيزودوا الكارب شوية بس. من غير عيش", "rng": "14 – 26.5", "conf": "متوسطة", "up": 1}, {"ar": "ساندوتش طعمية", "c": 31.4, "s": "recipe", "src": "Glu-Scan (indicative recipe estimate): https://gluscan.com/en/nutrition/taameya-sandwich-nutrition/ (25) | DEXTRA Egyptian dish library (recipe-calculated): https://dextra.fitness/data/egyptian-dishes-nutrition.csv (طعمية بالفرن مع طحينة وعيش 31.4)", "u": [{"n": "ساندوتش ~200 جم (وزن تقديري)", "g": 200}], "note": "وزن الساندوتش تقديري، بيعتمد على حجم الرغيف", "rng": "24.5 – 31.4", "conf": "منخفضة", "up": 1}];
 const $=id=>document.getElementById(id);
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let mem=null;
-const store={get(){try{return JSON.parse(localStorage.getItem('insulin.v1')||'null')}catch(e){return mem}},set(v){mem=v;try{localStorage.setItem('insulin.v1',JSON.stringify(v))}catch(e){}}};
-let S=store.get()||{kids:[],cur:null,hist:[]};
-const save=()=>store.set(S);
-const num=v=>{const x=parseFloat(String(v).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)));return isFinite(x)?x:null};
-const fmt=x=>(Math.round(x*100)/100).toString();
-const kid=()=>S.kids.find(k=>k.id===S.cur);
-function derive(k){
- const tdd=k.tdd||null;
- const icr=k.icr||(tdd?500/tdd:null), isf=k.isf||(tdd?1700/tdd:null);
- return{icr,isf,icrAuto:!k.icr&&!!icr,isfAuto:!k.isf&&!!isf,perKg:(tdd&&k.w)?tdd/k.w:null};
-}
-/* insulin on board: linear decay over duration */
-function lastTime(){const v=$('lt').value;if(!v)return null;const[h,m]=v.split(':').map(Number);const d=new Date();d.setHours(h,m,0,0);if(d>new Date())d.setDate(d.getDate()-1);return d}
-function iobNow(k){
- const u=num($('lu').value)||0,t=lastTime();if(!u||!t)return{iob:0,u,hrs:null};
- const dur=(k&&k.dur)||4,hrs=(Date.now()-t.getTime())/3600000;
- return{iob:Math.max(0,u*(1-hrs/dur)),u,hrs,dur};
-}
-function showIob(){
- const k=kid(),r=iobNow(k);
- $('iobbox').textContent=r.hrs===null?'لو مفيش جرعة سريعة قريبة سيبهم فاضيين.':
-  (r.iob>0?`الأنسولين الشغال دلوقتي حوالي ${fmt(r.iob)} وحدة (من ${fmt(r.u)} وحدة من ${fmt(r.hrs)} ساعة، المدة ${fmt(r.dur)} ساعة)`:'الجرعة السابقة خلصت مفعولها، الشغال = 0');
-}
-['lt','lu'].forEach(i=>$(i).addEventListener('input',()=>{const k=kid();if(k){k.last={t:lastTime()?lastTime().getTime():null,u:num($('lu').value)||0};save()}showIob()}));
+try{localStorage.removeItem('insulin.v1')}catch(e){}
 function show(p){for(const x of['calc','prof','hist'])$('p-'+x).classList.toggle('hide',x!==p);
- document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('on',b.dataset.p===p));
- if(p==='hist')renderHist();window.scrollTo(0,0)}
+ document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('on',b.dataset.p===p));window.scrollTo(0,0)}
 document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>show(b.dataset.p));
-function renderSel(){
- const s=$('sel');s.innerHTML='';
- S.kids.forEach(k=>{const o=document.createElement('option');o.value=k.id;o.textContent=k.name||'بدون اسم';s.appendChild(o)});
- if(!S.kids.length){const o=document.createElement('option');o.textContent='ضيف طفل من تبويب "الطفل"';s.appendChild(o)}
- if(S.cur)s.value=S.cur;
- $('calcbox').classList.toggle('hide',!S.kids.length);
- const k=kid();$('kinfo').textContent=k?[k.rt&&'سريع: '+k.rt,k.lt&&'طويل: '+k.lt].filter(Boolean).join(' · '):'';
- if(k){const l=k.last;if(l&&l.t){const d=new Date(l.t);$('lt').value=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');$('lu').value=l.u||''}else{$('lt').value='';$('lu').value=''}}
- showIob();
-}
-$('sel').onchange=e=>{S.cur=e.target.value;save();fillProf();renderSel();$('out').innerHTML=''};
-function fillProf(){
- const k=kid()||{};
- $('f-name').value=k.name||'';$('f-w').value=k.w??'';$('f-tdd').value=k.tdd??'';$('f-icr').value=k.icr??'';$('f-isf').value=k.isf??'';
- $('f-tg').value=k.tg??120;$('f-rd').value=k.rd??0.5;$('f-dur').value=k.dur??4;$('f-lt').value=k.lt||'';$('f-rt').value=k.rt||'';
- renderDerived();
-}
-function readProf(){return{name:$('f-name').value.trim(),w:num($('f-w').value),tdd:num($('f-tdd').value),icr:num($('f-icr').value),isf:num($('f-isf').value),tg:num($('f-tg').value)||120,rd:num($('f-rd').value)||0.5,dur:num($('f-dur').value)||4,lt:$('f-lt').value.trim(),rt:$('f-rt').value.trim()}}
-function renderDerived(){
- const k=readProf(),d=derive(k);let h='';
- if(d.icr||d.isf){h+='<div class="res" style="text-align:right;margin-top:12px">';
-  if(d.icr)h+=`<div class="kv"><span>نسبة الأنسولين للكارب</span><b>1 : ${fmt(d.icr)} جم${d.icrAuto?' (قاعدة 500)':''}</b></div>`;
-  if(d.isf)h+=`<div class="kv"><span>معامل التصحيح</span><b>1 : ${fmt(d.isf)} mg/dL${d.isfAuto?' (قاعدة 1700)':''}</b></div>`;
-  if(d.perKg)h+=`<div class="kv"><span>الجرعة اليومية لكل كجم</span><b>${fmt(d.perKg)} وحدة/كجم</b></div>`;
-  h+='</div>';
-  if(d.perKg&&(d.perKg>1.5||d.perKg<0.3))h+=`<div class="warn w2">الجرعة اليومية لكل كجم (${fmt(d.perKg)}) خارج المعتاد. راجع الأرقام.</div>`;
- }
- $('derived').innerHTML=h;
-}
-['f-name','f-w','f-tdd','f-icr','f-isf','f-tg','f-rd','f-dur'].forEach(i=>$(i).addEventListener('input',renderDerived));
-$('save').onclick=()=>{
- const p=readProf();if(!p.name){alert('اكتب اسم الطفل');return}
- if(!p.tdd&&!(p.icr&&p.isf)){alert('اكتب إجمالي الأنسولين اليومي، أو معامل الكارب ومعامل التصحيح');return}
- let k=kid();if(!k){k={id:'k'+Date.now()};S.kids.push(k)}
- Object.assign(k,p);S.cur=k.id;save();renderSel();fillProf();show('calc')};
-$('new').onclick=()=>{S.cur=null;renderSel();fillProf();$('f-name').focus()};
-$('del').onclick=()=>{const k=kid();if(!k)return;if(!confirm('حذف '+k.name+'؟'))return;S.kids=S.kids.filter(x=>x.id!==k.id);S.cur=S.kids[0]?.id||null;save();renderSel();fillProf()};
-
-/* meal rows */
-let rows=[];
-const tagOf=s=>s==='recipe'?'<span class="tag t-rec">تقدير وصفة</span>':s==='exact'?'<span class="tag t-exact">مطابق</span>':s==='approx'?'<span class="tag t-approx">تقريبي</span>':'<span class="tag t-unv">غير موثق</span>';
-function rowCarbs(r){
- if(r.kind==='food'){const f=FOODS[r.fi];if(f.c==null)return r.manual||0;const g=r.unit>=0?(f.u[r.unit].g*(r.qty||0)):(r.qty||0);return f.c*g/100}
- if(r.kind==='label')return (r.per100||0)*(r.grams||0)/100;
- return r.carbs||0;
-}
-function total(){let t=0;rows.forEach(r=>t+=rowCarbs(r));$('carb').value=rows.length?fmt(t):$('carb').value}
-function renderRows(){
- const box=$('mrows');box.innerHTML='';
- rows.forEach((r,i)=>{
-  const d=document.createElement('div');d.className='mrow';let h='';
-  if(r.kind==='food'){const f=FOODS[r.fi];
-   h=`<div class="top"><span>${esc(f.ar)}${tagOf(f.s)}</span><button class="d" type="button" data-x="${i}">×</button></div>`;
-   if(f.c==null)h+=`<div class="hint">${esc(f.src)}</div><div class="ctl"><input data-k="manual" type="number" inputmode="decimal" placeholder="كارب جم" value="${r.manual??''}"></div>`;
-   else{h+=`<div class="ctl"><input data-k="qty" type="number" inputmode="decimal" placeholder="الكمية" value="${r.qty??''}"><select data-k="unit"><option value="-1"${r.unit<0?' selected':''}>جرام</option>${f.u.map((u,j)=>`<option value="${j}"${r.unit===j?' selected':''}>${esc(u.n)}</option>`).join('')}</select></div>`;
-    h+=`<div class="hint">${fmt(f.c)} جم كارب لكل 100 جم${f.rng?' ('+(f.up?'مستخدم الحد الأعلى للمدى، ':'')+'المدى '+esc(f.rng)+', الثقة: '+esc(f.conf)+')':''}${f.note?' · '+esc(f.note):''}</div><div class="src">${esc(f.src)}</div>`}
-  }else if(r.kind==='label'){
-   h=`<div class="top"><span>${esc(r.name||'منتج من الملصق')}<span class="tag t-approx">من الملصق</span></span><button class="d" type="button" data-x="${i}">×</button></div>
-   <input data-k="name" placeholder="اسم المنتج" value="${esc(r.name||'')}" style="margin-top:6px"><div class="ctl"><input data-k="per100" type="number" inputmode="decimal" placeholder="كارب/100 جم" value="${r.per100??''}"><input data-k="grams" type="number" inputmode="decimal" placeholder="الوزن جم" value="${r.grams??''}"></div>
-   <div class="hint">اكتب "الكربوهيدرات الكلية" لكل 100 جم من ملصق العبوة، والوزن اللي هياكله.</div>`;
-  }else{
-   h=`<div class="top"><span>${esc(r.name||'كارب يدوي')}${r.photo?'<span class="tag t-approx">تقدير من الصورة</span>':''}</span><button class="d" type="button" data-x="${i}">×</button></div>
-   <div class="ctl"><input data-k="name" placeholder="الصنف" value="${esc(r.name||'')}"><input data-k="carbs" type="number" inputmode="decimal" placeholder="كارب جم" value="${r.carbs??''}"></div>`}
-  h+=`<div class="hint" data-c="${i}">كارب الصنف: <b>${fmt(rowCarbs(r))}</b> جم</div>`;
-  d.innerHTML=h;box.appendChild(d);
-  d.querySelectorAll('[data-k]').forEach(el=>{const ev=el.tagName==='SELECT'?'change':'input';el.addEventListener(ev,()=>{const k=el.dataset.k;r[k]=(k==='name')?el.value:(k==='unit'?parseInt(el.value):num(el.value));d.querySelector('[data-c]').innerHTML='كارب الصنف: <b>'+fmt(rowCarbs(r))+'</b> جم';total()})});
-  d.querySelector('[data-x]').onclick=()=>{rows.splice(i,1);renderRows();total();if(!rows.length)$('carb').value=''};
- });
- total();
-}
-function addFood(fi){const f=FOODS[fi];rows.push({kind:'food',fi,qty:null,unit:f.u.length&&f.s!=='unverified'?0:-1});$('fq').value='';$('fres').innerHTML='';renderRows()}
-$('fq').addEventListener('input',()=>{
- const q=$('fq').value.trim();const box=$('fres');box.innerHTML='';if(!q)return;
- FOODS.map((f,i)=>[f,i]).filter(([f])=>f.ar.includes(q)).slice(0,8).forEach(([f,i])=>{const b=document.createElement('button');b.type='button';b.innerHTML=esc(f.ar)+tagOf(f.s)+(f.c!=null?` <span class="hint">${fmt(f.c)} جم/100 جم</span>`:'');b.onclick=()=>addFood(i);box.appendChild(b)});
- if(!box.children.length)box.innerHTML='<div class="hint">مفيش صنف بالاسم ده. استخدم "منتج من الملصق" أو "كارب يدوي".</div>';
-});
-$('addlabel').onclick=()=>{rows.push({kind:'label',name:'',per100:null,grams:null});renderRows()};
-$('addman').onclick=()=>{rows.push({kind:'manual',name:'',carbs:null});renderRows()};
-$('tab-photo').onclick=()=>{$('m-photo').classList.remove('hide');$('m-list').classList.add('hide');$('tab-photo').classList.add('on');$('tab-list').classList.remove('on')};
-$('tab-list').onclick=()=>{$('m-list').classList.remove('hide');$('m-photo').classList.add('hide');$('tab-list').classList.add('on');$('tab-photo').classList.remove('on')};
-const API='';// عنوان خدمة تحليل الصورة (يتفعل لما الخدمة تتجهز)
-let photoData=null;
-$('photo').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{photoData=r.result;$('pv').src=photoData;$('pv').classList.remove('hide')};r.readAsDataURL(f)};
-$('ai').onclick=async()=>{
- if(!photoData){$('aimsg').textContent='صوّر الوجبة الأول.';return}
- if(!API){$('aimsg').textContent='تحليل الصورة بالذكاء الاصطناعي لسه مش متوصل. ضيف الأصناف من القايمة.';return}
- $('aimsg').textContent='جاري التحليل...';
- try{const r=await fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({image:photoData})});
-  const j=await r.json();(j.items||[]).forEach(x=>rows.push({kind:'manual',name:x.name,carbs:x.carbs_g,photo:true}));renderRows();
-  $('aimsg').textContent='ده تقدير تقريبي من الصورة. راجعه وعدّله قبل الجرعة.'}catch(e){$('aimsg').textContent='فشل التحليل. ضيف الأصناف من القايمة.'}};
-
-$('go').onclick=()=>{
- const k=kid();if(!k)return;const d=derive(k);
- const bg=num($('bg').value),carb=num($('carb').value)||0,io=iobNow(k),iob=io.iob;
- if(bg===null&&!carb){alert('اكتب السكر الحالي أو أضف أصناف الوجبة');return}
- if(carb&&!d.icr){alert('معامل الكارب ناقص في بيانات الطفل');return}
- let h='';let stop=false;
- if(bg!==null&&bg<70){stop=true;h+='<div class="warn w1"><b>السكر منخفض (أقل من 70).</b> متحسبش جرعة. اتبع بروتوكول علاج الهبوط واتصل بالدكتور. الأنسولين للوجبة بعد ما السكر يرجع.</div>'}
- if(bg!==null&&bg>=250)h+='<div class="warn w1">السكر 250 أو أعلى. اعمل قياس كيتونات واتصل بالدكتور حسب خطته.</div>';
- if(bg!==null&&(bg>600||bg<20))h+='<div class="warn w2">قراءة السكر غير معتادة. أعد القياس.</div>';
- if(rows.some(r=>r.photo))h+='<div class="warn w2">الكارب فيه تقدير من الصورة (تقريبي).</div>';
- if(rows.some(r=>r.kind==='food'&&FOODS[r.fi].s!=='exact'))h+='<div class="warn w3">فيه أصناف رقمها تقريبي (علامة "تقريبي"). زِن الأكل لو تقدر.</div>';
- if(!stop){
-  const meal=carb&&d.icr?carb/d.icr:0;let corr=0;
-  if(bg!==null&&d.isf&&bg>k.tg)corr=(bg-k.tg)/d.isf;
-  const raw=Math.max(0,meal+corr-iob);let dose=Math.round(raw/k.rd)*k.rd;dose=Math.round(dose*100)/100;
-  if(iob>0&&meal+corr-iob<0)h+='<div class="warn w3">الأنسولين الشغال أكبر من المطلوب، فالجرعة صفر.</div>';
-  if(bg!==null&&bg<k.tg&&carb)h+='<div class="warn w3">السكر تحت المستهدف. التصحيح مش مضاف. الدكتور ممكن يحدد خصم من جرعة الوجبة.</div>';
-  const mx=k.w?k.w*0.5:null;if(mx&&dose>mx)h+=`<div class="warn w2">الجرعة (${fmt(dose)}) كبيرة بالنسبة للوزن. راجع الأرقام قبل الحقن.</div>`;
-  if(k.tdd&&dose>k.tdd*0.4)h+='<div class="warn w2">الجرعة أكتر من 40% من الجرعة اليومية. راجع الأرقام.</div>';
-  h=`<div class="res" style="margin-top:12px"><div>الجرعة المقترحة${k.rt?' ('+esc(k.rt)+')':''}</div><div class="big">${fmt(dose)}</div><div>وحدة</div></div>
-  <div style="margin-top:10px"><div class="kv"><span>جرعة الوجبة (${fmt(carb)} جم ÷ ${d.icr?fmt(d.icr):'-'})</span><b>${fmt(meal)}</b></div>
-  <div class="kv"><span>جرعة التصحيح</span><b>${fmt(corr)}</b></div>
-  <div class="kv"><span>خصم الأنسولين الشغال</span><b>${fmt(iob)}</b></div>
-  <div class="kv"><span>قبل التقريب</span><b>${fmt(raw)}</b></div></div>
-  <button class="s" id="inj" type="button">اتحقنت الجرعة دلوقتي (احفظها كآخر جرعة)</button>`+h;
-  S.hist.unshift({t:Date.now(),name:k.name,bg,carb,iob:Math.round(iob*100)/100,dose});S.hist=S.hist.slice(0,50);save();
-  $('out').innerHTML=h;
-  $('inj').onclick=()=>{const n=new Date();k.last={t:n.getTime(),u:dose};save();$('lt').value=String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0');$('lu').value=dose;showIob();$('inj').textContent='اتسجلت كآخر جرعة';$('inj').disabled=true};
-  $('out').scrollIntoView({behavior:'smooth',block:'nearest'});return;
- }
- $('out').innerHTML=h;$('out').scrollIntoView({behavior:'smooth',block:'nearest'})};
-function renderHist(){
- $('hist').innerHTML=S.hist.length?S.hist.map(x=>`<div class="hrow"><b>${esc(x.name)}</b> · ${new Date(x.t).toLocaleString('ar-EG')}<br>سكر ${x.bg??'-'} · كارب ${fmt(x.carb)} · شغال ${fmt(x.iob)} · <b>جرعة ${fmt(x.dose)}</b></div>`).join(''):'<div class="hint">مفيش حسابات لسه.</div>'}
-$('clr').onclick=()=>{if(confirm('مسح السجل؟')){S.hist=[];save();renderHist()}};
-if(!S.cur&&S.kids.length)S.cur=S.kids[0].id;
-renderSel();fillProf();
-if(!S.kids.length)show('prof');
+$('go').onclick=()=>{$('out').innerHTML='<div class="warn w1" style="font-size:16px;font-weight:700">دي نسخة تجريبية للشكل فقط. الجرعة بتتحدد مع الدكتور المعالج.</div>'};
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
-</body></html>
+</body>
+</html>
